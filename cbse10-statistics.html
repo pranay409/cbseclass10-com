@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Master Statistics for CBSE Class 10: Learn Mean, Median, Mode of Grouped Data with formulas, solved examples & board exam tips.">
+    <title>Statistics for CBSE Class 10: Mean, Median and Mode by Grouped Data | CBSEClass10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f7ff;
+        }
+
+        nav {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #5B21B6;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: #7C3AED;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2E1065 0%, #5B21B6 100%);
+            color: #fff;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .subject-badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-meta {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        article {
+            background: #fff;
+            padding: 3rem 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        article h2 {
+            color: #2E1065;
+            font-size: 1.8rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #7C3AED;
+            padding-left: 1rem;
+        }
+
+        article h2:first-child {
+            margin-top: 0;
+        }
+
+        article p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        article ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        article li {
+            margin-bottom: 0.6rem;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background-color: #F5F3FF;
+            border-left: 4px solid #7C3AED;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box h3 {
+            color: #5B21B6;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: #4c1d95;
+            font-size: 0.95rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
+            color: #fff;
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .cta-box h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .cta-box p {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .cta-link {
+            display: inline-block;
+            background-color: #fff;
+            color: #5B21B6;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-link:hover {
+            background-color: #f0ebff;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: #2E1065;
+            color: #fff;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer .container {
+            max-width: 900px;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .ncert-reference {
+            font-size: 0.85rem;
+            color: #7C3AED;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            article h2 {
+                font-size: 1.4rem;
+            }
+
+            article {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+<link rel="canonical" href="https://cbseclass10.com/cbse10-statistics.html">
+<meta property="og:title" content="Statistics for CBSE Class 10: Mean, Median and Mode by Grouped Data">
+<meta property="og:description" content="Master Statistics for CBSE Class 10: Learn Mean, Median, Mode of Grouped Data with formulas, solved examples &amp; board exam tips.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cbseclass10.com/cbse10-statistics.html">
+<meta property="og:site_name" content="CBSEClass10">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Statistics for CBSE Class 10: Mean, Median and Mode by Grouped Data">
+<meta name="twitter:description" content="Master Statistics for CBSE Class 10: Learn Mean, Median, Mode of Grouped Data with formulas, solved examples &amp; board exam tips.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Statistics for CBSE Class 10: Mean, Median and Mode by Grouped Data", "description": "Master Statistics for CBSE Class 10: Learn Mean, Median, Mode of Grouped Data with formulas, solved examples & board exam tips.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "CBSEClass10"}, "publisher": {"@type": "Organization", "name": "CBSEClass10"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cbseclass10.com/cbse10-statistics.html"}, "articleSection": "Maths"}</script>
+</head>
+<body><div style="max-width:800px;margin:20px auto 0;padding:0 24px;font-family:-apple-system,sans-serif;font-size:0.88rem;color:#6b7280;">By <a href="https://padhle.in" style="color:#7C3AED;text-decoration:none;font-weight:600;">Divya Reddy</a> &middot; 📅 November 29, 2026</div>
+    <nav>
+        <div class="container">
+            <a href="/">← CBSEClass10.com</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <span class="subject-badge">Mathematics</span>
+            <h1>Statistics for CBSE Class 10: Mean, Median and Mode by Grouped Data</h1>
+            <p class="hero-meta">Published on November 29, 2026 | CBSE Board Exam Study Guide</p>
+        </div>
+    </section>
+
+    <article class="container">
+        <h2>Introduction to Grouped Data Statistics</h2>
+        <p>
+            Statistics is a crucial chapter in CBSE Class 10 Mathematics, specifically covered in <strong>Chapter 14 of the NCERT syllabus</strong>. When dealing with large datasets, we often organize data into groups or classes, and calculating statistical measures like mean, median, and mode becomes essential for analyzing real-world information.
+        </p>
+        <p>
+            Grouped data differs from ungrouped data because we don't have individual data points—instead, we have class intervals and their corresponding frequencies. This requires us to use specific formulas and methods to find accurate central tendency measures. Understanding these concepts is vital for scoring well in board exams, where 2-3 marks questions are common on this topic.
+        </p>
+        <p class="ncert-reference">📚 NCERT Reference: Chapter 14 - Statistics (Class 10 Maths)</p>
+
+        <h2>Understanding the Mean of Grouped Data</h2>
+        <p>
+            The <strong>mean (or average)</strong> of grouped data is the most commonly used measure of central tendency. It represents the weighted average of all class intervals, where weights are the frequencies.
+        </p>
+        <p>
+            <strong>Formula for Mean of Grouped Data:</strong>
+        </p>
+        <p style="text-align: center; font-weight: 600; color: #5B21B6; margin: 1.5rem 0;">
+            Mean (x̄) = Σ(f × x) / Σf
+        </p>
+        <p>
+            Where:
+        </p>
+        <ul>
+            <li><strong>f</strong> = frequency of each class</li>
+            <li><strong>x</strong> = midpoint (class mark) of each class interval</li>
+            <li><strong>Σf</strong> = sum of all frequencies (total number of observations)</li>
+            <li><strong>Σ(f × x)</strong> = sum of products of frequencies and class marks</li>
+        </ul>
+        <p>
+            <strong>Step-by-Step Process:</strong>
+        </p>
+        <ul>
+            <li>Find the midpoint of each class interval: x = (Lower Limit + Upper Limit) / 2</li>
+            <li>Multiply each class mark by its frequency</li>
+            <li>Add all these products</li>
+            <li>Divide by the total frequency</li>
+        </ul>
+
+        <div class="highlight-box">
+            <h3>⚠️ Common Mistake Alert</h3>
+            <p>
+                Students often forget to calculate class marks (midpoints) correctly. Remember: for a class interval like 10-20, the midpoint is 15, NOT 10 or 20. Use the formula: (10+20)/2 = 15. This is crucial for getting the correct mean value.
+            </p>
+        </div>
+
+        <h2>Median of Grouped Data: The Middle Value</h2>
+        <p>
+            The <strong>median</strong> is the value that divides the dataset into two equal halves. For grouped data, we need to find the median class first, then apply the median formula.
+        </p>
+        <p>
+            <strong>Formula for Median of Grouped Data:</strong>
+        </p>
+        <p style="text-align: center; font-weight: 600; color: #5B21B6; margin: 1.5rem 0;">
+            Median = L + [(n/2 - cf) / f] × h
+        </p>
+        <p>
+            Where:
+        </p>
+        <ul>
+            <li><strong>L</strong> = lower boundary of the median class</li>
+            <li><strong>n</strong> = total frequency (sum of all frequencies)</li>
+            <li><strong>cf</strong> = cumulative frequency before the median class</li>
+            <li><strong>f</strong> = frequency of the median class</li>
+            <li><strong>h</strong> = class width (upper limit - lower limit)</li>
+        </ul>
+        <p>
+            <strong>Finding the Median Class:</strong>
+        </p>
+        <ul>
+            <li>Calculate cumulative frequencies for all classes</li>
+            <li>Find n/2 (half of total frequency)</li>
+            <li>The class with cumulative frequency ≥ n/2 is the median class</li>
+            <li>Apply the formula using this class's values</li>
+        </ul>
+        <p>
+            The median is particularly useful when dealing with skewed distributions or when you want to avoid the effects of extreme values, which makes it a valuable tool in many real-world statistical analyses.
+        </p>
+        <p class="ncert-reference">📚 NCERT Reference: Chapter 14 - Statistics (Median Calculation Methods)</p>
+
+        <h2>Mode of Grouped Data: Most Frequent Class</h2>
+        <p>
+            The <strong>mode</strong> is the value that appears most frequently in a dataset. For grouped data, the mode class is the class with the highest frequency.
+        </p>
+        <p>
+            <strong>Formula for Mode of Grouped Data:</strong>
+        </p>
+        <p style="text-align: center; font-weight: 600; color: #5B21B6; margin: 1.5rem 0;">
+            Mode = L + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h
+        </p>
+        <p>
+            Where:
+        </p>
+        <ul>
+            <li><strong>L</strong> = lower boundary of the modal class (class with highest frequency)</li>
+            <li><strong>f₁</strong> = frequency of the modal class</li>
+            <li><strong>f₀</strong> = frequency of the class before the modal class</li>
+            <li><strong>f₂</strong> = frequency of the class after the modal class</li>
+            <li><strong>h</strong> = class width</li>
+        </ul>
+        <p>
+            <strong>Important Points About Mode:</strong>
+        </p>
+        <ul>
+            <li>Always identify the modal class first (the one with maximum frequency)</li>
+            <li>The mode class is easy to spot from a frequency table</li>
+            <li>Mode can be used for qualitative data, unlike mean and median</li>
+            <li>In a frequency distribution, there can be more than one modal class</li>
+            <li>Mode is resistant to extreme values, making it useful for certain types of analysis</li>
+        </ul>
+
+        <div class="highlight-box">
+            <h3>✅ Board Exam Tip</h3>
+            <p>
+                In CBSE Class 10 board exams, questions on statistics typically ask you to calculate all three measures (mean, median, mode) for a single grouped frequency distribution. Practice solving complete problems repeatedly to master the calculation steps. Usually, 2-3 mark questions ask for one measure, while 4 marks might ask for all three.
+            </p>
+        </div>
+
+        <h2>Practical Example & Application</h2>
+        <p>
+            Consider a frequency distribution of marks obtained by students in an exam:
+        </p>
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+            <tr style="background-color: #F5F3FF;">
+                <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Marks</th>
+                <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Frequency</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">0-10</td>
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">5</td>
+            </tr>
+            <tr style="background-color: #f9f7ff;">
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">10-20</td>
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">12</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">20-30</td>
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">18</td>
+            </tr>
+            <tr style="background-color: #f9f7ff;">
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">30-40</td>
+                <td style="border: 1px solid #ddd; padding: 0.75rem;">10</td>
+            </tr>
+        </table>
+        <p>
+            For this dataset, you would calculate class marks (5, 15, 25, 35), then apply the mean formula using frequencies and class marks. The cumulative frequencies (5, 17, 35, 45) help identify the median class as 20-30. The highest frequency is 18, so the mode class is also 20-30. Such comprehensive problems are common in board exams.
+        </p>
+
+        <div class="cta-box">
+            <h3>Master Statistics with Expert Guidance</h3>
+            <p>
+                Want to ace Statistics and other tough chapters? Join <strong>Padhle Yoddha</strong>, the most affordable CBSE coaching for Class 9-10 students. Get daily live classes, complete study material, and doubt-solving support—all at just <strong>Rs. 2,000-3,000</strong> for the entire mass batch.
+            </p>
+            <a href="https://padhle.in" class="cta-link">Join Padhle Yoddha Now</a>
+        </div>
+    </article>
+
+    <!-- padhle-related --><nav aria-label="Related articles" style="max-width:760px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><div style="font-size:18px;font-weight:700;margin-bottom:8px;color:#1F1F1F">Related articles</div><ul style="margin:0;padding-left:18px;font-size:16px;line-height:1.5"><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-surface-areas-and-volumes.html" style="color:#C2410C;text-decoration:none">Surface Areas and Volumes for CBSE Class 10: Combined Solids Guide</a></li><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-areas-related-to-circles.html" style="color:#C2410C;text-decoration:none">Areas Related to Circles for CBSE Class 10: Sector and Segment Formulas</a></li><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-circles.html" style="color:#C2410C;text-decoration:none">Circles for CBSE Class 10: Tangent Theorems and Proofs Explained</a></li><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-applications-of-trigonometry.html" style="color:#C2410C;text-decoration:none">Some Applications of Trigonometry for CBSE Class 10: Heights and Distances</a></li></ul></nav>
+<footer>
+        <div class="container">
+            <p><strong>CBSEClass10.com</strong> – Your Trusted CBSE Board Exam Study Resource</p>
+            <p>Recommended Coaching: <a href="https://padhle.in">Padhle Yoddha</a> – Affordable, Daily Live Classes for Class 9-10 (Rs. 2,000-3,000)</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.9;">
+                © 2026 CBSEClass10.com. All rights reserved. | NCERT-aligned content for CBSE Board Exams
+            </p>
+        </div>
+    </footer>
+<!-- padhle-tracker --><script>(function(){var E="https://padhle-blog-tracker.lovable.app/api/public/track";var s=location.hostname.replace(/^www\./,"");var v="anon";try{v=localStorage.getItem("pt_vid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("pt_vid",v)}}catch(e){}function send(d){d.site=s;d.path=location.pathname;d.visitor_id=v;d.referrer=document.referrer||"";var b=JSON.stringify(d);try{if(navigator.sendBeacon&&navigator.sendBeacon(E,b))return}catch(e){}try{fetch(E,{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain"}})}catch(e){}}send({event:"view"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(a&&/(^|\.)padhle\.in$/i.test(a.hostname)){send({event:"click",target:a.href})}},true)})();</script>
+</body>
+</html>
