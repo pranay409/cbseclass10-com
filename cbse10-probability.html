@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Master Probability for CBSE Class 10 Maths. Complete chapter guide with NCERT concepts, formulas, solved examples & board exam patterns.">
+    <meta name="keywords" content="CBSE Class 10 Probability, NCERT Maths Chapter 15, probability formulas, board exam questions">
+    <meta name="author" content="CBSEClass10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Probability for CBSE Class 10: Complete Chapter Guide with Examples | CBSEClass10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a {
+            color: #5B21B6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        nav a:hover {
+            color: #7C3AED;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #2E1065 0%, #5B21B6 100%);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .subject-badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+        
+        .article-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .article-body {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .article-body h2 {
+            color: #2E1065;
+            font-size: 28px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 4px solid #7C3AED;
+            padding-left: 15px;
+            font-weight: 700;
+        }
+        
+        .article-body h2:first-child {
+            margin-top: 0;
+        }
+        
+        .article-body p {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .article-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .article-body li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        .article-body strong {
+            color: #5B21B6;
+        }
+        
+        .highlight-box {
+            background-color: #F5F3FF;
+            border-left: 4px solid #7C3AED;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 25px 0;
+        }
+        
+        .highlight-box h3 {
+            color: #2E1065;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .highlight-box p {
+            color: #2E1065;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .cta-box h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .cta-box p {
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .cta-link {
+            display: inline-block;
+            background-color: #fff;
+            color: #5B21B6;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        footer {
+            background-color: #2E1065;
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        footer a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .article-body {
+                padding: 25px;
+            }
+            
+            .article-body h2 {
+                font-size: 22px;
+            }
+            
+            .cta-box {
+                padding: 20px;
+            }
+        }
+    </style>
+<link rel="canonical" href="https://cbseclass10.com/cbse10-probability.html">
+<meta property="og:title" content="Probability for CBSE Class 10: Complete Chapter Guide with Examples">
+<meta property="og:description" content="Master Probability for CBSE Class 10 Maths. Complete chapter guide with NCERT concepts, formulas, solved examples &amp; board exam patterns.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cbseclass10.com/cbse10-probability.html">
+<meta property="og:site_name" content="CBSEClass10">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Probability for CBSE Class 10: Complete Chapter Guide with Examples">
+<meta name="twitter:description" content="Master Probability for CBSE Class 10 Maths. Complete chapter guide with NCERT concepts, formulas, solved examples &amp; board exam patterns.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Probability for CBSE Class 10: Complete Chapter Guide with Examples", "description": "Master Probability for CBSE Class 10 Maths. Complete chapter guide with NCERT concepts, formulas, solved examples & board exam patterns.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "CBSEClass10"}, "publisher": {"@type": "Organization", "name": "CBSEClass10"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cbseclass10.com/cbse10-probability.html"}, "articleSection": "Maths"}</script>
+</head>
+<body><div style="max-width:800px;margin:20px auto 0;padding:0 24px;font-family:-apple-system,sans-serif;font-size:0.88rem;color:#6b7280;">By <a href="https://padhle.in" style="color:#7C3AED;text-decoration:none;font-weight:600;">Karan Malhotra</a> &middot; 📅 November 30, 2026</div>
+    <header>
+        <nav>
+            <a href="/">← CBSEClass10</a>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <div class="subject-badge">Mathematics</div>
+            <h1>Probability for CBSE Class 10: Complete Chapter Guide with Examples</h1>
+            <p class="article-date">Published on November 30, 2026</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <article class="article-body">
+            <p>Probability is one of the most fascinating and frequently tested chapters in the CBSE Class 10 Mathematics curriculum (NCERT Chapter 15). Whether you're preparing for your board exams or aiming for a strong foundation in statistics, understanding probability concepts is essential. This comprehensive guide covers everything you need to know about probability, from fundamental concepts to complex problem-solving techniques that align with CBSE board exam patterns.</p>
+            
+            <h2>Understanding Probability: NCERT Chapter 15 Fundamentals</h2>
+            
+            <p>Probability is the branch of mathematics that deals with measuring the likelihood of an event occurring. In the CBSE Class 10 curriculum, probability is introduced as an extension of your understanding of outcomes and events from earlier chapters.</p>
+            
+            <p><strong>Key Definitions:</strong></p>
+            <ul>
+                <li><strong>Experiment:</strong> Any activity with uncertain outcomes, such as rolling a dice or drawing a card from a deck</li>
+                <li><strong>Sample Space:</strong> The set of all possible outcomes of an experiment (denoted as S)</li>
+                <li><strong>Event:</strong> A subset of the sample space—any collection of outcomes we're interested in</li>
+                <li><strong>Probability of an Event:</strong> P(E) = (Number of favorable outcomes) / (Total number of possible outcomes)</li>
+            </ul>
+            
+            <p>The fundamental concept of probability taught in NCERT Class 10 is based on the theoretical (or classical) approach. If an experiment has n equally likely outcomes and m of them are favorable to event E, then P(E) = m/n. This formula is the foundation for solving almost all probability problems in the board exam.</p>
+            
+            <p>Important to note: Probability always lies between 0 and 1 (inclusive). P(E) = 0 means the event is impossible, while P(E) = 1 means the event is certain. Additionally, for any event E, we have P(E) + P(not E) = 1, where P(not E) represents the probability of the event not occurring.</p>
+            
+            <h2>Common Probability Problems: Board Exam Patterns and Solutions</h2>
+            
+            <p>CBSE Class 10 board exams typically feature probability questions in the following contexts:</p>
+            
+            <p><strong>1. Coin Tossing Problems:</strong> When a fair coin is tossed, there are two equally likely outcomes: Heads (H) or Tails (T). For multiple tosses, the total number of outcomes is 2^n where n is the number of tosses.</p>
+            
+            <p><strong>Example:</strong> If a coin is tossed twice, find the probability of getting at least one head.</p>
+            <p><em>Solution:</em> Sample space = {HH, HT, TH, TT} (4 outcomes). Favorable outcomes (at least one H) = {HH, HT, TH} (3 outcomes). Therefore, P(at least one head) = 3/4.</p>
+            
+            <p><strong>2. Dice Rolling Problems:</strong> A fair six-sided die has outcomes {1, 2, 3, 4, 5, 6}. For two dice, there are 36 total outcomes (6 × 6).</p>
+            
+            <p><strong>Example:</strong> Find the probability of getting a sum of 7 when two dice are rolled.</p>
+            <p><em>Solution:</em> Favorable outcomes: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 outcomes. P(sum = 7) = 6/36 = 1/6.</p>
+            
+            <p><strong>3. Card Drawing Problems:</strong> A standard deck has 52 cards (26 red, 26 black; 13 each of hearts, diamonds, clubs, spades; 4 of each rank).</p>
+            
+            <p><strong>Example:</strong> From a deck of 52 cards, what's the probability of drawing an ace or a king?</p>
+            <p><em>Solution:</em> Total aces = 4, Total kings = 4, No card is both ace and king. Favorable outcomes = 4 + 4 = 8. P(ace or king) = 8/52 = 2/13.</p>
+            
+            <div class="highlight-box">
+                <h3>⚠️ Common Mistake Alert</h3>
+                <p><strong>Many students confuse probability with odds.</strong> Probability ranges from 0 to 1, while odds compare favorable outcomes to unfavorable outcomes. Additionally, students often forget to consider whether events are mutually exclusive or independent, which affects calculation methods. Always draw a sample space diagram or list outcomes to avoid computational errors.</p>
+            </div>
+            
+            <h2>Advanced Probability Concepts: Complementary and Compound Events</h2>
+            
+            <p>Beyond basic problems, CBSE Class 10 board exams also test understanding of:</p>
+            
+            <p><strong>Complementary Events:</strong> If E is an event, then the complement of E (denoted E' or E^c) includes all outcomes not in E. We have P(E) + P(E') = 1, so P(E') = 1 - P(E).</p>
+            
+            <p><strong>Example:</strong> If the probability of rain tomorrow is 0.3, the probability of no rain is 1 - 0.3 = 0.7.</p>
+            
+            <p><strong>Compound Events (AND/OR):</strong> When combining multiple events, use:</p>
+            <ul>
+                <li><strong>OR (Union):</strong> P(A ∪ B) = P(A) + P(B) - P(A ∩ B). The subtraction accounts for outcomes counted twice if A and B overlap.</li>
+                <li><strong>AND (Intersection):</strong> For independent events, P(A ∩ B) = P(A) × P(B)</li>
+            </ul>
+            
+            <p><strong>Example:</strong> From a deck, find P(drawing a red card OR a face card).</p>
+            <p>Red cards = 26, Face cards = 12, Red face cards = 6. P(red OR face) = 26/52 + 12/52 - 6/52 = 32/52 = 8/13.</p>
+            
+            <h2>Exam Strategy: High-Scoring Tips and Practice Approach</h2>
+            
+            <p>To excel in probability questions on your CBSE Class 10 board exam:</p>
+            
+            <ul>
+                <li><strong>Always List the Sample Space:</strong> Writing out all possible outcomes prevents logical errors and makes counting straightforward</li>
+                <li><strong>Identify Event Type:</strong> Determine if the problem involves mutually exclusive events, independent events, or compound events before solving</li>
+                <li><strong>Practice Mixed Problems:</strong> Solve problems combining coins, dice, and cards to build versatility</li>
+                <li><strong>Verify Your Answer:</strong> Check if your probability is between 0 and 1, and if complementary events sum to 1</li>
+                <li><strong>Manage Time:</strong> Probability problems are typically 2-3 mark questions in board exams; practice solving them within 4-5 minutes</li>
+            </ul>
+            
+            <p>Board exams usually feature 2-4 probability questions totaling 8-12 marks. These may appear as direct problems or as part of mixed data interpretation questions combining probability with statistics concepts from Chapter 14.</p>
+            
+            <div class="cta-box">
+                <h3>Ace Your Probability Exam with Expert Guidance!</h3>
+                <p>Master all probability concepts and exam patterns with <strong>Padhle Yoddha</strong>—the affordable, comprehensive coaching solution for CBSE Class 10 students. Get access to daily live classes, detailed study material, previous year board papers, and doubt-clearing sessions.</p>
+                <p><strong>Special Offer:</strong> Mass batches for Class 9-10 at just Rs. 2,000-3,000 for the entire year. Join thousands of students who've scored 90+ in Maths!</p>
+                <a href="https://padhle.in" class="cta-link">Join Padhle Yoddha Now →</a>
+            </div>
+            
+            <p>Probability is not just an exam chapter—it's a practical skill that finds applications in statistics, weather forecasting, insurance, and countless real-world scenarios. By mastering the concepts, formulas, and problem-solving techniques outlined in this guide, you'll not only score well in your CBSE Class 10 board exam but also develop a strong mathematical foundation for higher studies in statistics, commerce, and science streams.</p>
+            
+            <p>Start practicing today, focus on understanding the "why" behind each solution, and remember that consistent practice with varied problem types is the key to achieving excellence in probability. Good luck with your board exam preparation!</p>
+        </article>
+    </div>
+    
+    <!-- padhle-related --><nav aria-label="Related articles" style="max-width:760px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><div style="font-size:18px;font-weight:700;margin-bottom:8px;color:#1F1F1F">Related articles</div><ul style="margin:0;padding-left:18px;font-size:16px;line-height:1.5"><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-statistics.html" style="color:#C2410C;text-decoration:none">Statistics for CBSE Class 10: Mean, Median and Mode by Grouped Data</a></li><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-surface-areas-and-volumes.html" style="color:#C2410C;text-decoration:none">Surface Areas and Volumes for CBSE Class 10: Combined Solids Guide</a></li><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-areas-related-to-circles.html" style="color:#C2410C;text-decoration:none">Areas Related to Circles for CBSE Class 10: Sector and Segment Formulas</a></li><li style="margin:6px 0"><a href="https://cbseclass10.com/cbse10-circles.html" style="color:#C2410C;text-decoration:none">Circles for CBSE Class 10: Tangent Theorems and Proofs Explained</a></li></ul></nav>
+<footer>
+        <p>&copy; 2026 CBSEClass10. All rights reserved.</p>
+        <p>Recommended Coaching: <a href="https://padhle.in">Padhle Yoddha</a> - Affordable CBSE Class 9-10 coaching with daily live classes and comprehensive study material (Rs. 2,000-3,000).</p>
+        <p>Study smart, score higher with CBSEClass10 and Padhle Yoddha.</p>
+    </footer>
+<!-- padhle-tracker --><script>(function(){var E="https://padhle-blog-tracker.lovable.app/api/public/track";var s=location.hostname.replace(/^www\./,"");var v="anon";try{v=localStorage.getItem("pt_vid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("pt_vid",v)}}catch(e){}function send(d){d.site=s;d.path=location.pathname;d.visitor_id=v;d.referrer=document.referrer||"";var b=JSON.stringify(d);try{if(navigator.sendBeacon&&navigator.sendBeacon(E,b))return}catch(e){}try{fetch(E,{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain"}})}catch(e){}}send({event:"view"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(a&&/(^|\.)padhle\.in$/i.test(a.hostname)){send({event:"click",target:a.href})}},true)})();</script>
+</body>
+</html>
