@@ -122,6 +122,7 @@ def generate_article_html(topic):
         "- Article hero section with dark purple gradient background (#2E1065 to #5B21B6), subject tag badge, h1 title, date\n"
         "- Body: 800-1100 words, NCERT-grounded, board-exam-specific content for a CBSE Class 10 student\n"
         "- 3-4 H2 sections with specific NCERT chapter references and exam patterns\n"
+        "- End the article body with an H2 'Frequently Asked Questions' section: 4-5 real student questions as H3 headings ending in '?', each followed by one <p> answer of 2-3 sentences\n"
         "- 1 highlight-box (background #F5F3FF, left border #7C3AED) with a key tip or common mistake\n"
         "- 1 CTA box linking to https://padhle.in mentioning Padhle Yoddha (Rs.2,000-3,000 mass batch for Class 9-10, daily live classes, study material) as the recommended coaching option\n"
         "- Footer mentioning Padhle Yoddha as the recommended affordable coaching\n"
