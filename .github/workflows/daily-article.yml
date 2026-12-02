@@ -2,6 +2,8 @@ name: Daily CBSE Class 10 Article
 on:
   schedule:
     - cron: '41 0 * * *'
+    - cron: '41 6 * * *'   # backup if GitHub skips the morning run (skips if already posted)
+    - cron: '41 11 * * *'  # second backup
   workflow_dispatch:
 jobs:
   generate-article:
