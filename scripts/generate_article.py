@@ -14,6 +14,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import seo_utils as su
 import topic_picker
+import cbse_syllabus
 import article_guard
 
 DOMAIN = "cbseclass10.com"
@@ -106,14 +107,25 @@ def generate_article_html(topic):
     title = topic["title"]
     subject = topic["subject"]
 
+    chapter = cbse_syllabus.find(title, DOMAIN)
+    syllabus_note = ""
+    if chapter:
+        syllabus_note = (
+            f"Official CBSE 2026-27 chapter: {chapter[1]}\n"
+            f"The syllabus for it covers: {chapter[3]}\n"
+            "Stay inside this. Do not teach topics from other classes as if they are in this syllabus.\n"
+        )
+
     prompt = (
         "Write a complete, standalone HTML article page for cbseclass10.com, "
         "a CBSE Class 10 board exam study resource site.\n\n"
         f"Topic: {title}\n"
         f"Subject: {subject}\n"
+        f"{syllabus_note}"
         f"Slug: {slug}\n"
         f"Date: {today}\n\n"
         "Requirements:\n"
+        "- Facts to keep right: do not give NCERT chapter numbers (they changed in the new books), do not invent marks weightage, question counts, percentages or 'asked in the last 5 years' claims, and never promise guaranteed marks or claim that students got results through any coaching. Say clearly if something is only for internal assessment.\n"
         f"- Title tag: {title} | CBSEClass10\n"
         "- Add a compelling 140-155 char meta description\n"
         f"- Canonical URL: https://cbseclass10.com/{slug}.html\n"
@@ -121,7 +133,7 @@ def generate_article_html(topic):
         "- Nav with links back to /\n"
         "- Article hero section with dark purple gradient background (#2E1065 to #5B21B6), subject tag badge, h1 title, date\n"
         "- Body: 800-1100 words, NCERT-grounded, board-exam-specific content for a CBSE Class 10 student\n"
-        "- 3-4 H2 sections with specific NCERT chapter references and exam patterns\n"
+        "- 3-4 H2 sections on the key ideas of the chapter, with worked examples or exam-style practice questions\n"
         "- End the article body with an H2 'Frequently Asked Questions' section: 4-5 real student questions as H3 headings ending in '?', each followed by one <p> answer of 2-3 sentences\n"
         "- Include exactly one summary table in the body (an HTML <table> with a <thead> header row and 3-6 rows), e.g. key terms vs meaning, formula vs use, or common mistake vs fix; style it inline: border-collapse:collapse; width:100%; cells with padding:8px and border:1px solid #ddd. Only facts you are sure of. If you add any <img>, give it a descriptive alt text\n"
         "- 1 highlight-box (background #F5F3FF, left border #7C3AED) with a key tip or common mistake\n"

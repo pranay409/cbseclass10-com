@@ -20,6 +20,8 @@ import re
 import sys
 from datetime import datetime
 
+from cbse_syllabus import NOT_SYLLABUS, matches, next_chapters, syllabus_for
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = "claude-haiku-4-5-20251001"
 
@@ -116,6 +118,52 @@ Reply with JSON only: {{"title": "...", "subject": "..."}}"""
     raise RuntimeError("Could not get a fresh topic from Claude")
 
 
+def own_recent_titles(n=400):
+    """This site's newest titles, newest first (articles.json)."""
+    try:
+        with open(os.path.join(ROOT, "articles.json"), encoding="utf-8") as f:
+            items = sorted(json.load(f), key=lambda a: str(a.get("date", "")), reverse=True)
+        return [a["title"] for a in items[:n] if a.get("title")]
+    except Exception:
+        return []
+
+
+def _new_syllabus_topic(topics, published, domain):
+    """CBSE sites: the chapter is chosen here from the official list; Claude only words the title."""
+    import anthropic
+
+    cls, _ = syllabus_for(domain)
+    recent = own_recent_titles(400) or published
+    chapters = next_chapters(domain, recent)
+    used = {_norm(p) for p in published}
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    for item in chapters:
+        subject, chapter, _words, covers = item
+        same = [t for t in recent if matches(t, item)]
+        prompt = f"""Write ONE article title for {domain}, for CBSE Class {cls} students.
+Subject: {subject}
+Chapter (official CBSE 2026-27 syllabus): {chapter}
+The syllabus covers: {covers}
+Already published on this chapter (use a different angle, e.g. important questions, numericals, diagrams, differences, common mistakes, map work, case-based questions): {json.dumps(same, ensure_ascii=False)}
+Rules: stay inside this chapter; the title must contain the chapter name or its main words and "Class {cls}"; under 90 characters; something a student would search on Google.
+Reply with JSON only: {{"title": "..."}}"""
+        for _ in range(2):
+            text = client.messages.create(model=MODEL, max_tokens=200,
+                                          messages=[{"role": "user", "content": prompt}]).content[0].text
+            try:
+                title = json.JSONDecoder().raw_decode(text[text.find("{"):])[0]["title"].strip()
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue
+            if matches(title, item) and f"class {cls}" in title.lower() and _norm(title) not in used \
+                    and not NOT_SYLLABUS.search(title):
+                return title, subject
+            print(f"Rejected '{title}' (off chapter, repeated or wrong class).")
+        fallback = f"{chapter} for CBSE Class {cls}: Important Questions and Answers"
+        if _norm(fallback) not in used:
+            return fallback, subject
+    raise RuntimeError("No syllabus chapter left to write about")
+
+
 def pick_topic(topics, site_name, domain):
     """Return an unpublished topic in the same shape as the TOPICS list items."""
     published = published_titles()
@@ -131,7 +179,10 @@ def pick_topic(topics, site_name, domain):
 
     print("All listed topics are already published - asking Claude for a new one.")
     try:
-        title, subject = _new_topic_from_claude(topics, published, site_name, domain)
+        if syllabus_for(domain)[0]:
+            title, subject = _new_syllabus_topic(topics, published, domain)
+        else:
+            title, subject = _new_topic_from_claude(topics, published, site_name, domain)
     except Exception as e:
         print(f"ERROR: could not pick a new topic: {e}")
         sys.exit(1)
