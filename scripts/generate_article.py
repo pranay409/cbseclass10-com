@@ -137,8 +137,8 @@ def generate_article_html(topic):
         "- End the article body with an H2 'Frequently Asked Questions' section: 4-5 real student questions as H3 headings ending in '?', each followed by one <p> answer of 2-3 sentences\n"
         "- Include exactly one summary table in the body (an HTML <table> with a <thead> header row and 3-6 rows), e.g. key terms vs meaning, formula vs use, or common mistake vs fix; style it inline: border-collapse:collapse; width:100%; cells with padding:8px and border:1px solid #ddd. Only facts you are sure of. If you add any <img>, give it a descriptive alt text\n"
         "- 1 highlight-box (background #F5F3FF, left border #7C3AED) with a key tip or common mistake\n"
-        "- 1 CTA box linking to https://padhle.in mentioning Padhle Yoddha (Rs.2,000-3,000 mass batch for Class 9-10, daily live classes, study material) as the recommended coaching option\n"
-        "- Footer mentioning Padhle Yoddha as the recommended affordable coaching\n"
+        "- 1 CTA box linking to https://padhle.in about Padhle Yodha, our own live Class 10 batch. Padhle runs this website, so call it 'our own course'. Never call it #1, best, top or recommended, never call the site independent, and do not state a fee, a refund promise or student results\n"
+        "- Footer with exactly this sentence: CBSEClass10.com is run by Padhle, an online coaching company. It is not an official CBSE website.\n"
         "- All inline styles as needed, purple theme (#5B21B6, #7C3AED)\n\n"
         "Return ONLY the complete HTML. No markdown fences, no commentary."
     )

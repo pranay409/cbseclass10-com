@@ -25,6 +25,13 @@ from cbse_syllabus import NOT_SYLLABUS, matches, next_chapters, syllabus_for
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = "claude-haiku-4-5-20251001"
 
+# 17 Dec 2026: comparison, fee and coaching-review articles are written by hand from each provider's
+# own page (category "Comparative"). The daily writer must not choose them, because it invents fees.
+BLOCKED_TOPIC = re.compile(
+    r"\bcoaching\b|\bvs\.? (?:allen|aakash|pw|physics wallah|unacademy|vedantu|byju|padhle)"
+    r"|aim720|yodd?ha|vijay batch|\bpadhle\b|\ballen\b|\baakash\b|unacademy|vedantu|physics wallah|\bbyju"
+    r"|\bbatch(?:es)? (?:fee|for|details)|best (?:online )?(?:batch|course|platform|app|institute|test series)", re.I)
+
 
 def _norm(text):
     return re.sub(r"[^a-z0-9]+", "", str(text).lower())
@@ -91,6 +98,7 @@ Titles ALREADY published (do not repeat or closely overlap any of them):
 Suggest ONE new article title for the same audience that a student would really search
 on Google. It must cover a different angle, chapter, question or problem from all of the
 published titles. Keep it specific and under 90 characters.
+Never suggest a title about coaching institutes, their courses or fees, brands, or comparisons between them.
 {"Pick its subject from: " + ", ".join(subjects) if subjects else ""}
 
 Reply with JSON only: {{"title": "...", "subject": "..."}}"""
@@ -112,6 +120,10 @@ Reply with JSON only: {{"title": "...", "subject": "..."}}"""
             continue
         title = data.get("title", "").strip()
         if not title or _norm(title) in {_norm(p) for p in published}:
+            continue
+        if BLOCKED_TOPIC.search(title):
+            print(f"Rejected '{title}': comparison and coaching articles are written by hand.")
+            prompt += f"\n\nDo not use '{title}': no titles about coaching institutes, their courses or fees, brands, or comparisons between them."
             continue
         subject = data.get("subject") or (subjects[0] if subjects else "Strategy")
         return title, subject
@@ -155,7 +167,7 @@ Reply with JSON only: {{"title": "..."}}"""
             except (ValueError, KeyError, TypeError, AttributeError):
                 continue
             if matches(title, item) and f"class {cls}" in title.lower() and _norm(title) not in used \
-                    and not NOT_SYLLABUS.search(title):
+                    and not NOT_SYLLABUS.search(title) and not BLOCKED_TOPIC.search(title):
                 return title, subject
             print(f"Rejected '{title}' (off chapter, repeated or wrong class).")
         fallback = f"{chapter} for CBSE Class {cls}: Important Questions and Answers"
@@ -166,6 +178,7 @@ Reply with JSON only: {{"title": "..."}}"""
 
 def pick_topic(topics, site_name, domain):
     """Return an unpublished topic in the same shape as the TOPICS list items."""
+    topics = [t for t in topics if not BLOCKED_TOPIC.search(_title_of(t))] or topics
     published = published_titles()
     used = {_norm(t) for t in published}
 
