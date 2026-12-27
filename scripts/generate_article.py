@@ -125,7 +125,7 @@ def generate_article_html(topic):
         f"Slug: {slug}\n"
         f"Date: {today}\n\n"
         "Requirements:\n"
-        "- Facts to keep right: do not give NCERT chapter numbers (they changed in the new books), do not invent marks weightage, question counts, percentages or 'asked in the last 5 years' claims, and never promise guaranteed marks or claim that students got results through any coaching. Say clearly if something is only for internal assessment.\n"
+        "- Facts to keep right: the RBI supervises banks but does not fix the interest rate of each loan (banks set their own), do not give NCERT chapter numbers (they changed in the new books), do not invent marks weightage, question counts, percentages or 'asked in the last 5 years' claims, and never promise guaranteed marks or claim that students got results through any coaching. Say clearly if something is only for internal assessment.\n"
         f"- Title tag: {title} | CBSEClass10\n"
         "- Add a compelling 140-155 char meta description\n"
         f"- Canonical URL: https://cbseclass10.com/{slug}.html\n"
