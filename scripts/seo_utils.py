@@ -191,7 +191,7 @@ def build_articles_section(manifest, limit=9, archive_href="/articles.html"):
         + PK_CSS + "\n"
         '<section class="pk-articles-section" id="articles">\n'
         '  <div class="pk-inner">\n'
-        "    <h2>Latest NEET Articles</h2>\n"
+        "    <h2>Latest Articles</h2>\n"
         f'    <div class="pk-articles-grid">{_render_cards(latest)}\n    </div>\n'
         f'    <div class="pk-view-all"><a href="{archive_href}">View All Articles ({len(manifest)}) &rarr;</a></div>\n'
         "  </div>\n</section>\n"

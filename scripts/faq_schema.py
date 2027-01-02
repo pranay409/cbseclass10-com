@@ -19,7 +19,7 @@ Q_RE = re.compile(
     r"<p[^>]*>(?P<a>.*?)</p>", re.S | re.I)
 MARK = "padhle-faq-schema"
 # Padhle course boxes with a question as heading are adverts, not FAQs
-ADVERT = re.compile(r"^(struggling|ready to|want to|need help|looking for)\b", re.I)
+ADVERT = re.compile(r"^(struggling|ready to|want to|need (?:help|a|an|more)|looking for)\b", re.I)
 
 
 def _text(fragment):
